@@ -1,76 +1,203 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specification Builder</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetFlow Specification Builder</title>
 <style>
-:root{color-scheme:light;--ink:#172033;--muted:#5d687b;--line:#dce2ea;--bg:#f4f7fb;--accent:#2457d6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.shell{max-width:900px;margin:0 auto;padding:32px 18px 48px}header{margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-size:.76rem;font-weight:750}
-h1{margin:.35rem 0 .5rem;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15}.intro{color:var(--muted);max-width:760px;margin:0}
-.notice{margin-top:18px;padding:13px 15px;border:1px solid #cbd8f9;background:#edf2ff;border-radius:12px;color:#263d73;font-size:.93rem}
-form{display:grid;gap:14px}.question{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 2px 8px #17203308}
-.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.number{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#edf2ff;color:var(--accent);font-weight:800}
-h2{font-size:1.05rem;margin:3px 0 2px}.hint{color:var(--muted);font-size:.9rem;margin:0}label{display:block;font-size:.9rem;font-weight:650;margin:10px 0 6px}
-input,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid #c9d1dd;border-radius:9px;padding:11px 12px;background:#fff}textarea{min-height:90px;resize:vertical}
-input:focus,textarea:focus{outline:3px solid #2457d625;border-color:var(--accent)}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
-button{font:inherit;font-weight:750;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}.primary{background:var(--accent);color:white}.primary:hover{background:#1744b3}.secondary{background:#e8edf5;color:var(--ink)}
-.status{color:var(--muted);font-size:.9rem}footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
-@media(max-width:600px){.shell{padding:22px 12px 36px}.question{padding:14px}}@media print{body{background:white}.shell{max-width:none}.actions,.notice{display:none}.question{break-inside:avoid;box-shadow:none}}
-</style></head>
-<body><div class="shell">
-<header><div class="eyebrow">Project planning worksheet</div><h1>Application Specification Builder</h1>
-<p class="intro">Answer these 10 questions to create a structured <strong>specs.md</strong> file that can be given to an AI coding assistant or developer to build a complete application, including its frontend and backend.</p>
-<div class="notice"><strong>Tip:</strong> Be specific about expected behaviour and examples. If unsure about a technical choice, describe the user need instead of guessing a technology.</div></header>
+:root{color-scheme:light;--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#68748a;--line:#dce4ef;--accent:#3157d5;--accent2:#8b5cf6;--soft:#edf2ff;--good:#16815a;--danger:#b54a50}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d111a;--card:#151b27;--ink:#edf2fb;--muted:#9aa7bd;--line:#293449;--accent:#7d94ff;--accent2:#b397ff;--soft:#202a48;--good:#62c99a;--danger:#ff999f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:1120px;margin:auto;padding:22px 18px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.topnav{display:flex;gap:8px;align-items:center}.topnav a,.iconbtn{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;font-size:.84rem;font-weight:750}.iconbtn{cursor:pointer}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:25px;margin-bottom:16px}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-110px;top:-150px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:.09}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-size:.74rem;font-weight:850}h1{margin:.35rem 0 .5rem;font-size:clamp(2rem,5vw,3.15rem);line-height:1.06}.hero p{max-width:760px;color:var(--muted);margin:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.metric b{display:block;font-size:1.15rem}.metric span{color:var(--muted);font-size:.78rem}.progress{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px}.rail{align-self:start;position:sticky;top:16px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px}.rail b{display:block;padding:7px 8px 10px}.step{width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:9px;padding:8px;cursor:pointer;font:inherit;font-size:.84rem}.step span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);font-weight:800}.step.active{background:var(--soft);color:var(--accent);font-weight:800}.step.done span{background:var(--good);border-color:var(--good);color:#fff}
+.toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar button,.actions button{font:inherit;font-weight:800;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:var(--card);color:var(--ink)}.toolbar .primary,.actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}.saved{color:var(--muted);font-size:.82rem}
+.question,.preview{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:12px;scroll-margin-top:16px}.question.hidden{display:none}.qhead{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}.qtitle{display:flex;gap:12px}.number{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:850}.qtitle h2{font-size:1.08rem;margin:2px 0}.hint{color:var(--muted);font-size:.86rem;margin:0}.score{align-self:start;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+label{display:block;font-size:.88rem;font-weight:800;margin:10px 0 6px}input,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--bg)}textarea{min-height:116px;resize:vertical}textarea.tall{min-height:160px}input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}.count{text-align:right;color:var(--muted);font-size:.75rem;margin-top:-2px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{color:var(--muted);font-size:.84rem}#preview{min-height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem}footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:18px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.rail{position:relative;top:0}.rail b{display:none}.rail{display:flex;overflow-x:auto}.step{width:auto;flex:0 0 auto}.step small{display:none}.metrics{grid-template-columns:1fr 1fr}.topnav a{display:none}}
+@media print{body{background:#fff}.topbar,.rail,.toolbar,.hero,.actions,footer{display:none}.workspace{display:block}.question.hidden{display:block}.question{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar"><div class="brand"><div class="logo">MF</div>MeetFlow Studio</div><div class="topnav"><a href="Answers.html">Answer library</a><a href="Guidelines.html">Guidelines</a><button class="iconbtn" id="themeBtn" type="button">Theme</button></div></div>
+<header class="hero"><div class="eyebrow">AI meeting-to-execution specification</div><h1>Turn requirements into<br>build-ready documentation.</h1><p>Define the meeting workflow, task extraction rules, confirmation gates, integrations, security, and measurable acceptance outcomes for MeetFlow.</p>
+<div class="metrics"><div class="metric"><b id="completeCount">0/10</b><span>sections completed</span></div><div class="metric"><b id="qualityScore">0%</b><span>specification detail</span></div><div class="metric"><b id="wordCount">0</b><span>total words</span></div></div><div class="progress"><i id="progressBar"></i></div></header>
+<div class="workspace">
+<aside class="rail" id="rail"><b>Specification sections</b><button class="step active" type="button" data-target="q1"><span>1</span><small>Overview</small></button><button class="step" type="button" data-target="q2"><span>2</span><small>Problem</small></button><button class="step" type="button" data-target="q3"><span>3</span><small>Users</small></button><button class="step" type="button" data-target="q4"><span>4</span><small>Features</small></button><button class="step" type="button" data-target="q5"><span>5</span><small>Inputs</small></button><button class="step" type="button" data-target="q6"><span>6</span><small>Logic</small></button><button class="step" type="button" data-target="q7"><span>7</span><small>Outputs</small></button><button class="step" type="button" data-target="q8"><span>8</span><small>Errors</small></button><button class="step" type="button" data-target="q9"><span>9</span><small>Safety</small></button><button class="step" type="button" data-target="q10"><span>10</span><small>Acceptance</small></button></aside>
+<main>
+<div class="toolbar"><span class="saved" id="savedStatus">Draft ready</span><div class="toolbar-actions"><button type="button" id="loadSample">Load recommended spec</button><button type="button" id="exportJson">Export JSON</button><button type="button" id="importJson">Import JSON</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div></div>
 <form id="specForm">
-<section class="question"><div class="qhead"><div class="number">1</div><div><h2>Project name and overview</h2><p class="hint">What are you building, and what is its main purpose?</p></div></div>
-<label for="projectName">Project name</label><input id="projectName" placeholder="e.g., Finance Intelligence Agent" required>
-<label for="overview">Short overview</label><textarea id="overview" placeholder="Describe the application in a few sentences." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">2</div><div><h2>Problem statement</h2><p class="hint">What problem does the application solve, and why does it matter?</p></div></div><textarea id="problem" placeholder="Describe the current pain point, its impact, and the outcome you want." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">3</div><div><h2>Target users and user tasks</h2><p class="hint">Who will use it, and what should they be able to do?</p></div></div><textarea id="users" placeholder="List user types and the main tasks each user needs to complete." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">4</div><div><h2>Core features</h2><p class="hint">List essential features. Prioritize must-haves over nice-to-haves.</p></div></div><textarea id="features" placeholder="One feature per line. Include essential user actions and workflows." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">5</div><div><h2>Inputs and data sources</h2><p class="hint">What information enters the system?</p></div></div><textarea id="inputs" placeholder="Describe forms, uploads, file types, external services, sample data, and required/optional fields." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">6</div><div><h2>Processing rules and business logic</h2><p class="hint">How should the application transform inputs into useful results?</p></div></div><textarea id="logic" placeholder="Describe calculations, decision rules, workflows, AI tasks, and how uncertainty should be handled." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">7</div><div><h2>Expected outputs and user experience</h2><p class="hint">What should users see or receive, and how should they interact with it?</p></div></div><textarea id="outputs" placeholder="Describe screens, summaries, reports, tables, charts, notifications, downloads, and desired visual style." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">8</div><div><h2>Error handling and edge cases</h2><p class="hint">What should happen when something goes wrong or data is incomplete?</p></div></div><textarea id="errors" placeholder="Consider invalid inputs, missing fields, duplicates, unsupported files, API failures, and retry behaviour." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">9</div><div><h2>Safety, privacy, constraints, and integrations</h2><p class="hint">What must be protected, avoided, or supported?</p></div></div><textarea id="constraints" placeholder="Mention sensitive data, permissions, approval steps, budget/time limits, integrations, preferred technologies, and actions the app must never take automatically." required></textarea></section>
-<section class="question"><div class="qhead"><div class="number">10</div><div><h2>Acceptance criteria and test examples</h2><p class="hint">How will you know the application is working correctly?</p></div></div><textarea id="acceptance" placeholder="Write observable pass/fail conditions and sample scenarios with expected outcomes." required></textarea></section>
-<div class="actions"><button class="primary" type="submit">Generate and download specs.md</button><button class="secondary" type="button" id="previewBtn">Preview Markdown</button><button class="secondary" type="reset">Clear form</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+<section class="question" id="q1"><div class="qhead"><div class="qtitle"><div class="number">1</div><div><h2>Project name and overview</h2><p class="hint">Define the product, scope, primary journey, and maturity.</p></div></div><span class="score">Required</span></div><label for="projectName">Project name</label><input id="projectName" value="MeetFlow" required><label for="overview">Short overview</label><textarea id="overview" class="tall" required>MeetFlow is an AI-powered meeting-to-execution platform for converting uploaded meeting audio or pasted transcripts into grounded summaries, decisions, action items, owner/deadline recommendations, confirmed tasks, automated follow-ups, and measurable execution analytics. The product is a responsive web application with a demo mode and clear fallback behavior. AI suggestions require review before assignments or external notifications are applied.</textarea><div class="count" data-for="overview"></div></section>
+<section class="question" id="q2"><div class="qhead"><div class="qtitle"><div class="number">2</div><div><h2>Problem statement</h2><p class="hint">Describe pain, impact, desired outcome, and non-goals.</p></div></div><span class="score">Required</span></div><textarea id="problem" class="tall" required>Meetings produce decisions and commitments, but organizations manually convert conversations into minutes, tasks, responsibilities, deadlines, notifications, and follow-up records. This is slow and inconsistent: ownership becomes unclear, deadlines are missed, and leaders cannot verify whether decisions were executed. The desired outcome is a traceable workflow in which every meeting produces reviewable decisions and executable tasks, while uncertain owners and dates remain visibly unconfirmed. MeetFlow is not a recording platform, calendar replacement, project-management suite, or autonomous action system.</textarea><div class="count" data-for="problem"></div></section>
+<section class="question" id="q3"><div class="qhead"><div class="qtitle"><div class="number">3</div><div><h2>Target users and journeys</h2><p class="hint">List roles, permissions, and their complete user tasks.</p></div></div><span class="score">Required</span></div><textarea id="users" class="tall" required>**Team member**
+- Upload audio or paste a transcript.
+- Review summary, decisions, source excerpts, tasks, owners, deadlines, and confidence.
+- Edit or reject extraction and confirm uncertain values.
+- Update task status and complete work.
+
+**Team lead / project manager**
+- Review project-wide meetings and tasks.
+- Resolve duplicate or unassigned tasks.
+- Confirm assignment and reminder policy.
+- Monitor overdue, at-risk, and completed work.
+
+**Administrator**
+- Configure roles, integrations, retention, and notification credentials.
+- View audit logs and resolve delivery failures.
+- Disable external automation while preserving in-app task tracking.</textarea><div class="count" data-for="users"></div></section>
+<section class="question" id="q4"><div class="qhead"><div class="qtitle"><div class="number">4</div><div><h2>Core features and requirements</h2><p class="hint">Prioritize must-haves, should-haves, and non-goals.</p></div></div><span class="score">Required</span></div><textarea id="features" class="tall" required>**Must-have**
+- MF-1 Meeting audio upload and pasted transcript input.
+- MF-2 Grounded meeting summary and decision extraction.
+- MF-3 Action-item extraction with source excerpt, owner candidate, deadline candidate, priority, and confidence.
+- MF-4 Editable review queue with explicit confirmation for owners and deadlines.
+- MF-5 Task creation and status workflow: pending, ongoing, blocked, completed, and overdue.
+- MF-6 Role/availability-aware assignment suggestions.
+- MF-7 Assignment, deadline, and follow-up notification previews and delivery status.
+- MF-8 Execution dashboard with team, project, meeting, and overdue views.
+- MF-9 Analytics for completion rate, overdue rate, average turnaround, and meeting-to-task conversion.
+- MF-10 Audit trail for extraction, edits, confirmations, assignments, and notifications.
+
+**Should-have**
+- Calendar integration, recurring reminders, duplicate-task merge, and exportable meeting minutes.
+
+**Non-goals**
+- Autonomous payments, file changes, external publishing, or employee disciplinary decisions.</textarea><div class="count" data-for="features"></div></section>
+<section class="question" id="q5"><div class="qhead"><div class="qtitle"><div class="number">5</div><div><h2>Inputs and data sources</h2><p class="hint">Specify formats, limits, schemas, and supporting records.</p></div></div><span class="score">Required</span></div><textarea id="inputs" class="tall" required>**Meeting input**
+- Transcript: plain text, maximum 250,000 characters.
+- Audio: MP3, WAV, M4A, or MP4, maximum 100 MB for demo deployments.
+- Required: meeting title and meeting date; optional: project ID, participants, and agenda.
+
+**Supporting records**
+- User: ID, name, email, role, skills, timezone, availability, notification preferences.
+- Team/project: ID, name, members, owner, and project status.
+- Meeting: ID, source type, source name, date, transcript/storage reference, analysis status.
+- Task: ID, meeting ID, title, description, owner ID, priority, deadline, status, confidence, source excerpt, and audit references.
+
+Use synthetic sample data only by default. Never ingest recordings or transcripts into external services unless the selected integration and user consent are explicitly configured.</textarea><div class="count" data-for="inputs"></div></section>
+<section class="question" id="q6"><div class="qhead"><div class="qtitle"><div class="number">6</div><div><h2>Processing rules and business logic</h2><p class="hint">Define extraction, confidence, assignment, status, and automation rules.</p></div></div><span class="score">Required</span></div><textarea id="logic" class="tall" required>**Extraction pipeline**
+1. Transcribe or use the supplied transcript.
+2. Segment content and identify decisions, commitments, action verbs, named people, dates, and priorities.
+3. Produce a concise summary and evidence-linked list of decisions.
+4. Produce candidate tasks with title, description, owner, deadline, priority, confidence, source excerpt, and explicit uncertainty.
+5. Deduplicate candidates against existing open tasks using semantic similarity and exact-title safeguards.
+6. Present all candidates in a review queue; block confirmation of missing or contradictory evidence.
+
+**Rules**
+- Never invent owners or deadlines.
+- Relative dates are resolved from meeting date and timezone, or marked "To be confirmed".
+- Owner suggestions consider role, skill, workload, availability, and explicit meeting attribution.
+- Priority defaults to medium unless urgency is explicit.
+- A task becomes overdue when deadline is before the current time and status is not completed.
+- External notification or assignment actions execute only after explicit review/confirmation.
+- AI/provider failures return partial results and retryable typed errors, never fabricated delivery.
+
+**Example**
+"Rahul will complete the login page by Monday" → task "Complete login page", owner Rahul, deadline resolved from meeting date, high confidence.
+"Priya needs to fix the API integration by Wednesday" → task "Fix API integration", owner Priya, deadline Wednesday.
+"We should complete the testing before Friday" → task "Complete testing", owner "To be confirmed", deadline Friday candidate.</textarea><div class="count" data-for="logic"></div></section>
+<section class="question" id="q7"><div class="qhead"><div class="qtitle"><div class="number">7</div><div><h2>Output design and user experience</h2><p class="hint">Specify screens, states, tables, charts, and interaction behavior.</p></div></div><span class="score">Required</span></div><textarea id="outputs" class="tall" required>Build a responsive desktop/mobile interface with:
+- Meeting input, upload progress, processing, success, partial, and failure states.
+- Summary and decision view with source excerpts.
+- Extracted task review queue with inline edit, accept, reject, merge, owner, deadline, priority, and confidence controls.
+- Explicit confirmation step before creating tasks or sending notifications.
+- Task list with filters for project, owner, status, priority, due date, and source meeting.
+- Execution dashboard with pending, ongoing, blocked, completed, overdue, and at-risk counts.
+- Progress analytics with completion trend, team workload, meeting-to-task conversion, and overdue trend.
+- Notification center showing preview, recipient, scheduled time, delivery state, and retry.
+- Empty states, keyboard-friendly controls, accessible labels, and reduced-motion support.
+
+Every AI-generated field must be visually distinguishable from confirmed or manually edited data.</textarea><div class="count" data-for="outputs"></div></section>
+<section class="question" id="q8"><div class="qhead"><div class="qtitle"><div class="number">8</div><div><h2>Error handling and edge cases</h2><p class="hint">Describe recovery, partial success, and prohibited fallbacks.</p></div></div><span class="score">Required</span></div><textarea id="errors" class="tall" required>Handle unsupported/corrupt/oversize uploads, empty or low-information transcripts, low transcription confidence, missing dates, ambiguous names, duplicate tasks, unavailable users, timezone ambiguity, AI/provider timeout, rate limits, notification delivery failure, and concurrent task edits.
+
+Return typed, actionable errors with operation, status, retry eligibility, and safe detail. Preserve source text and completed processing stages. Support retry from the failed stage, manual editing, and partial task creation.
+
+Prohibited fallbacks:
+- Guessing a missing owner or deadline.
+- Reporting notifications as delivered before provider confirmation.
+- Silently overwriting manually reviewed data.
+- Claiming a task was sent or created when an operation failed.</textarea><div class="count" data-for="errors"></div></section>
+<section class="question" id="q9"><div class="qhead"><div class="qtitle"><div class="number">9</div><div><h2>Security, privacy, constraints, and integrations</h2><p class="hint">Define access, privacy, data retention, technology, and external boundaries.</p></div></div><span class="score">Required</span></div><textarea id="constraints" class="tall" required>**Security and privacy**
+- HTTPS, authenticated sessions, role-based authorization, tenant/project isolation, input validation, and CSRF/XSS protection.
+- Encrypt sensitive content at rest where persistence is enabled.
+- Never hardcode API keys or secrets. Provide `.env.example` only.
+- Audit reads/writes for meetings, extracted tasks, confirmations, assignments, notifications, and exports.
+- Apply configurable retention/deletion for recordings and transcripts.
+
+**Constraints**
+- Use a responsive web frontend and API/backend architecture. Framework and database choices are implementation decisions unless specified in the final project.
+- Demo mode must run without paid AI or notification credentials.
+- No external action occurs without explicit user confirmation.
+- Store source excerpts and provenance for every AI fact.
+
+**Integrations**
+- Configurable transcription/AI provider.
+- Configurable email and/or in-app notification provider.
+- Optional calendar export or project-tool integration, disabled in demo mode.
+- Gracefully show setup instructions instead of exposing credentials or fake success.</textarea><div class="count" data-for="constraints"></div></section>
+<section class="question" id="q10"><div class="qhead"><div class="qtitle"><div class="number">10</div><div><h2>Acceptance criteria and test matrix</h2><p class="hint">Write observable pass/fail scenarios and quality gates.</p></div></div><span class="score">Required</span></div><textarea id="acceptance" class="tall" required>**Scenario 1 — Login page**
+Given "Rahul will complete the login page by Monday" and a meeting date, the app produces task "Complete login page", owner Rahul, resolved deadline Monday, source excerpt, and high/visible confidence.
+
+**Scenario 2 — API integration**
+Given "Priya needs to fix the API integration by Wednesday", the app produces task "Fix API integration", owner Priya, deadline Wednesday, and source excerpt.
+
+**Scenario 3 — Missing owner**
+Given "We should complete the testing before Friday", the app produces "Complete testing", owner "To be confirmed", deadline Friday candidate, and blocks confirmed assignment until edited.
+
+**Scenario 4 — Review gate**
+AI tasks are editable and no external notification is sent or task assignment confirmed until the user completes the review step.
+
+**Scenario 5 — Task lifecycle**
+Confirmed tasks appear with pending status; status updates to ongoing, blocked, and completed work; a non-completed task past its deadline appears in overdue and at-risk views.
+
+**Scenario 6 — Failure**
+An empty transcript, corrupt audio, AI timeout, or delivery failure produces an actionable error, preserves source state, offers retry/manual fallback, and never reports fabricated success.
+
+**Quality gates**
+- Primary journey passes end to end from meeting input to task review and dashboard.
+- Unit/integration coverage exists for extraction rules, date resolution, deduplication, authorization, status transitions, and notification states.
+- UI includes loading, empty, partial, error, and retry states.
+- README includes setup, environment variables, run/test commands, demo credentials/setup if applicable, and known limitations.</textarea><div class="count" data-for="acceptance"></div></section>
+<div class="actions"><button class="primary" type="submit">Generate and download specs.md</button><button type="button" id="previewBtn">Preview specification</button><button type="button" id="copyBtn">Copy Markdown</button><button type="reset">Reset draft</button><span class="status" id="status" role="status"></span></div>
 </form>
-<section id="previewSection" class="question" hidden style="margin-top:18px"><h2>Markdown preview</h2><p class="hint">This is the content that will be downloaded as <code>specs.md</code>.</p><textarea id="preview" readonly style="min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem"></textarea><div class="actions"><button class="secondary" type="button" id="copyBtn">Copy Markdown</button></div></section>
-<footer>Standalone worksheet · No account required · Your answers stay in this browser page until you close or reset it</footer>
+<section id="previewSection" class="preview" hidden><h2>Specification preview</h2><textarea id="preview" readonly></textarea></section>
+</main></div><footer>MeetFlow Specification Studio · Local browser draft with no server upload</footer>
 </div>
 <script>
-(() => {
-const ids=['projectName','overview','problem','users','features','inputs','logic','outputs','errors','constraints','acceptance'];
+(()=>{
+const ids=['projectName','overview','problem','users','features','inputs','logic','outputs','errors','constraints','acceptance'], key='meetflow-spec-draft-v2';
 const sections=[
 ['Project name and overview',[['Project name','projectName'],['Overview','overview']]],
 ['Problem statement',[['Problem','problem']]],
-['Target users and user tasks',[['Users and tasks','users']]],
-['Core features',[['Core features','features']]],
-['Inputs and data sources',[['Inputs and data sources','inputs']]],
-['Processing rules and business logic',[['Processing logic','logic']]],
-['Expected outputs and user experience',[['Expected outputs and UX','outputs']]],
-['Error handling and edge cases',[['Error handling and edge cases','errors']]],
-['Safety, privacy, constraints, and integrations',[['Safety, privacy, constraints, integrations','constraints']]],
-['Acceptance criteria and test examples',[['Acceptance criteria and test examples','acceptance']]]
+['Target users and journeys',[['Roles and tasks','users']]],
+['Core features and requirements',[['Requirements','features']]],
+['Inputs and data sources',[['Inputs, schemas, and sources','inputs']]],
+['Processing rules and business logic',[['Processing and business rules','logic']]],
+['Output design and user experience',[['Screens and interactions','outputs']]],
+['Error handling and edge cases',[['Error handling','errors']]],
+['Security, privacy, constraints, and integrations',[['Safety and constraints','constraints']]],
+['Acceptance criteria and test matrix',[['Acceptance and quality gates','acceptance']]]
 ];
-const val=id=>document.getElementById(id).value.trim();
-const safe=s=>s||'_Not specified yet._';
-function markdown(){
-let md='# '+safe(val('projectName'))+'\n\n';
-md+='> Application specification generated by the Application Specification Builder. Treat this document as the source of truth for planning and implementation.\n\n';
-md+='## Instructions for the implementation team or AI coding assistant\n\n';
-md+='Build a working, end-to-end application from this specification, including a usable frontend and backend. Do not stop at mockups or pseudocode. Create the project structure, implement the required workflows, connect frontend and backend, provide configuration examples, include realistic demo data where appropriate, and document how to install, run, and test the application locally. Make reasonable, clearly documented assumptions only where requirements are missing. Never hardcode secrets. If a third-party service requires credentials, provide a clear setup path and a graceful demo or fallback mode where feasible. Include input validation, useful errors, basic security and privacy protections, and tests for critical behaviour. Do not claim external actions succeeded unless they actually did. Require user confirmation for consequential external actions.\n\n';
-sections.forEach((s,i)=>{md+='## '+(i+1)+'. '+s[0]+'\n\n';s[1].forEach(([label,id])=>{md+='### '+label+'\n\n'+safe(val(id))+'\n\n';});});
-md+='## Implementation deliverables\n\nThe completed project should include, as applicable:\n\n- A functional frontend with required screens, loading/empty states, validation, and error states.\n- A backend exposing documented endpoints or server actions for required workflows.\n- A defined data model and persistence approach; explain demo storage if persistent storage is out of scope.\n- Integration and configuration instructions for AI models and third-party services.\n- Sample/demo data so the main workflow can be demonstrated without live customer data.\n- Tests or reproducible checks for acceptance criteria.\n- A README with prerequisites, environment setup, exact run commands for frontend and backend, test commands, known limitations, and troubleshooting.\n- An `.env.example` containing variable names only, with no real secrets.\n\n';
-md+='## Definition of done\n\nThe application can be started by following the README; the primary user journey works from input to output; frontend/backend integration is functional; errors are handled clearly; demo data is available; acceptance criteria can be checked; and limitations or unimplemented requirements are explicitly documented.\n';
-return md;
-}
-function download(){const blob=new Blob([markdown()],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='specs.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Downloaded specs.md';}
-document.getElementById('specForm').addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity())download();});
-document.getElementById('previewBtn').addEventListener('click',()=>{document.getElementById('preview').value=markdown();document.getElementById('previewSection').hidden=false;document.getElementById('previewSection').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('status').textContent='Preview ready';});
-document.getElementById('copyBtn').addEventListener('click',async()=>{const t=document.getElementById('preview').value;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Markdown copied to clipboard';}catch{const p=document.getElementById('preview');p.focus();p.select();document.getElementById('status').textContent='Preview selected; use Copy to copy it';}});
-document.getElementById('specForm').addEventListener('reset',()=>{document.getElementById('previewSection').hidden=true;document.getElementById('status').textContent='';});
+const val=id=>document.getElementById(id).value.trim(),safe=s=>s||'_Not specified yet._';
+function markdown(){let md='# '+safe(val('projectName'))+'\n\n> Build-ready specification generated by MeetFlow Specification Studio.\n\n## Instructions for implementation\n\nBuild a complete, end-to-end application with a usable frontend and backend. Implement the full meeting analysis pipeline, review gates, task lifecycle, reminders, dashboard, analytics, security boundaries, audit trail, demo mode, and tests. Do not stop at mockups. Never hardcode secrets or claim external actions succeeded. Require explicit confirmation for consequential external actions. Preserve AI provenance and clearly mark uncertain values. Make reasonable documented assumptions only for omitted details.\n\n';sections.forEach((s,i)=>{md+='## '+(i+1)+'. '+s[0]+'\n\n';s[1].forEach(([label,id])=>md+='### '+label+'\n\n'+safe(val(id))+'\n\n');});md+='## Implementation deliverables\n\n- Responsive frontend with accessible states and the complete primary journey.\n- Backend API or server actions for meetings, extraction, task review, users, status, notifications, analytics, and audit logs.\n- Data model and migration strategy with demo seed data.\n- Configurable AI/transcription and notification providers.\n- Unit, integration, and end-to-end tests for critical acceptance scenarios.\n- README, `.env.example`, architecture overview, API contract, and known limitations.\n\n## Definition of done\n\nA new user can input a meeting, receive reviewable analysis, confirm safe tasks, track task state, receive or preview reminders, view execution analytics, and audit what changed. Ambiguous owners/deadlines remain unconfirmed. The app starts locally, demo mode works without provider secrets, and all acceptance scenarios pass.';return md}
+function save(){const data={};ids.forEach(id=>data[id]=val(id));localStorage.setItem(key,JSON.stringify(data));document.getElementById('savedStatus').textContent='Draft saved locally';updateMetrics()}
+function load(){try{const data=JSON.parse(localStorage.getItem(key)||'{}');ids.forEach(id=>{if(typeof data[id]==='string')document.getElementById(id).value=data[id]})}catch{}updateMetrics()}
+function updateMetrics(){let words=0;ids.forEach(id=>{const n=val(id).split(/\s+/).filter(Boolean).length;words+=n;const count=document.querySelector('.count[data-for="'+id+'"]');if(count)count.textContent=n+' words'});const completion=sections.map(([,fields])=>fields.every(([,id])=>val(id).split(/\s+/).filter(Boolean).length>(id==='projectName'?0:29)));const complete=completion.filter(Boolean).length;document.getElementById('completeCount').textContent=complete+'/10';document.getElementById('wordCount').textContent=words;const quality=Math.min(100,Math.round((complete/10)*55+(Math.min(words,2400)/2400)*45));document.getElementById('qualityScore').textContent=quality+'%';document.getElementById('progressBar').style.width=quality+'%';document.querySelectorAll('.step').forEach((b,i)=>b.classList.toggle('done',completion[i]))}
+function download(){const blob=new Blob([markdown()],{type:'text/markdown'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='specs.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Downloaded specs.md'}
+document.querySelectorAll('textarea,input').forEach(el=>el.addEventListener('input',()=>{save();updateMetrics()}));
+document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
+document.getElementById('specForm').addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity())download()});
+document.getElementById('previewBtn').addEventListener('click',()=>{document.getElementById('preview').value=markdown();document.getElementById('previewSection').hidden=false;document.getElementById('previewSection').scrollIntoView({behavior:'smooth'})});
+document.getElementById('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(markdown());document.getElementById('status').textContent='Markdown copied'}catch{document.getElementById('preview').value=markdown();document.getElementById('previewSection').hidden=false;document.getElementById('preview').select();document.getElementById('status').textContent='Preview selected'}});
+document.getElementById('themeBtn').addEventListener('click',()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark');
+document.getElementById('loadSample').addEventListener('click',()=>{localStorage.removeItem(key);location.reload()});
+document.getElementById('exportJson').addEventListener('click',()=>{const data={};ids.forEach(id=>data[id]=val(id));const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meetflow-spec.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+document.getElementById('importJson').addEventListener('click',()=>document.getElementById('jsonFile').click());
+document.getElementById('jsonFile').addEventListener('change',async e=>{try{const data=JSON.parse(await e.target.files[0].text());ids.forEach(id=>{if(typeof data[id]==='string')document.getElementById(id).value=data[id]});save();document.getElementById('status').textContent='JSON imported'}catch{document.getElementById('status').textContent='Could not import JSON'}});
+document.getElementById('specForm').addEventListener('reset',()=>{setTimeout(()=>{localStorage.removeItem(key);document.getElementById('previewSection').hidden=true;updateMetrics()},0)});
+load();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
