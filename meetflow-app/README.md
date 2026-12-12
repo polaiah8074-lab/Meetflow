@@ -1,37 +1,56 @@
-# MeetFlow demo application
+# MeetFlow
 
-A standalone, responsive MeetFlow application based on the requirements in the parent folder's `Answers.html`, `Builder.html`, and `Guidelines.html`.
+MeetFlow turns meeting conversations into reviewed summaries and action items. It supports Jitsi Meet, Google Meet, and Zoom through a small Node.js server.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder with a local static web server:
+Use Node.js 20 or newer. From this folder, install dependencies and start the app:
 
 ```powershell
-python -m http.server 4174
+npm install
+npm start
 ```
 
-Then visit `http://localhost:4174`.
+Open `http://localhost:4174`. Do not use a static-only server: the app needs `server.js` for shared room links, live caption relay, and provider integrations.
 
-## Test the meeting flow
+## Create and share a meeting
 
-- Click **New meeting**, add a title and date, and create the generated room link.
-- Join the room and allow microphone access. Browser speech recognition produces the transcript as you speak; no transcript paste is needed.
-- Click **End meeting & analyze** to summarize the captured speech and suggest action items.
-- Review the source excerpts, edit suggested owners/deadlines, and confirm only the tasks you want.
-- Use the meeting, action item, and insights pages to track the result.
+1. Select **New meeting**, enter the title and date, and choose a provider.
+2. Share the generated MeetFlow room link with attendees.
+3. Join the call. For Google Meet or Zoom, MeetFlow opens the provider's meeting in a separate tab.
+4. End the Jitsi call in MeetFlow, or leave the Google Meet/Zoom call in its tab and then choose **Finish & import transcript**.
+5. If a Google Meet/Zoom transcript is still processing, use **Retry transcript import** later.
+6. Review the summary and suggested action items, edit owners/deadlines, and confirm the tasks to add them to the local workspace.
 
-## Included
+## Provider setup
 
-- Overview dashboard for meetings, action items, completion, and overdue work.
-- Generated local room links and a microphone-based meeting test flow.
-- Editable owner and deadline suggestions with source excerpts and a review gate.
-- Meeting list, task search/filter, status updates, and execution insights.
-- Browser-local persistence using `localStorage`.
+Jitsi is available without API credentials. Google Meet and Zoom require server-side credentials configured as environment variables. Copy `.env.example` to `.env` for local development and fill in the values there; never put secrets in frontend code or commit `.env`.
 
-## Demo limitations and privacy
+### Google Meet
 
-This is a front-end demo, not a real multi-person conferencing service or connected AI backend. The generated link opens this app's local room; it does not connect another device or attendee. A shared multi-user meeting needs a backend and a conferencing provider.
+Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`. Configure the OAuth client and account with Google Meet API access and the required authorization. MeetFlow requests automatic transcription when creating a meeting space. Transcripts are only returned if the Google account, Workspace policy, and meeting settings allow them; processing may take time.
 
-Automatic transcript capture requires a browser with the Web Speech API (for example, current Chrome or Edge), microphone permission, and a working speech-recognition service. The browser may send audio to its own speech service for transcription. Do not speak confidential content unless that processing is approved. MeetFlow's post-meeting summary and task suggestions use local heuristics; verify them before confirming. No transcript is sent to a MeetFlow server, and no external assignment or notification is sent.
+### Zoom
 
-The app stores its workspace in this browser's `localStorage`. Clearing the site's browser storage removes saved workspace data.
+Set `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, and `ZOOM_CLIENT_SECRET` for a Zoom Server-to-Server OAuth app with meeting creation and cloud recording access. Enable cloud recording and audio transcription for the account. MeetFlow starts a cloud recording and imports the transcript when Zoom makes it available.
+
+Check `GET /api/health` to see which providers have their required environment variables configured. This does not verify that the credentials or account permissions are valid.
+
+## Deploy to Render
+
+Create a Web Service for this repository and configure:
+
+- **Root Directory:** `meetflow-app`
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Environment:** Node
+
+Add the Google/Zoom variables in the Render service's environment settings as needed. Share the deployed HTTPS room URL, not a localhost URL. Keep the service to one instance: current meeting sessions and live captions are held in server memory and are lost on restart or deploy. Horizontal scaling requires shared persistence and pub/sub, which this demo does not include.
+
+## Captions, privacy, and limitations
+
+- Jitsi uses each attendee's browser speech-recognition service. Every attendee must open the MeetFlow room link, join the same Jitsi call, and grant the necessary microphone and speech-recognition permissions. Browser speech-recognition services may process audio outside this server; obtain participants' consent and do not transcribe confidential conversations without approval.
+- Google Meet and Zoom transcripts are created by those platforms, not by MeetFlow. Their account policies, permissions, recording/transcription settings, and processing times apply.
+- Room links are bearer links: anyone who has one can open the room. There is no user authentication or access-control layer.
+- Meetings and live transcript state are in server memory. Confirmed tasks and the browser workspace are saved in that browser's `localStorage`; they are not synchronized between attendees' browsers.
+- Summary and action-item suggestions are heuristic, not authoritative. Review the source and verify every suggested task before confirming it.
