@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10172c">
+<meta name="description" content="MeetFlow turns your meetings into clear decisions and action items.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <title>MeetFlow — Turn meetings into action</title>
 <style>
 :root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#22243a;--muted:#858ba1;--line:#e9eaf1;--purple:#6857e8;--purple-soft:#f0edff;--green:#24966c;--green-soft:#e9f7f0;--orange:#d98a34;--orange-soft:#fff4e5;--red:#d45e68;--blue:#5188dc;--shadow:0 10px 32px #22274b0b}
@@ -14,6 +18,57 @@
 </style>
 <style>
 .room-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.room-stage{padding:22px;min-height:300px;background:linear-gradient(145deg,#272542,#37325c);color:#fff;display:flex;flex-direction:column;justify-content:space-between}.room-stage h2{margin:0;font-size:1.12rem}.room-stage p{color:#d1cee5;font-size:.78rem}.room-person{align-self:center;text-align:center;padding:25px}.room-person .avatar{width:82px;height:82px;border-radius:26px;margin:0 auto 12px;background:#7769d5;color:#fff;font-size:1.5rem}.room-person b{display:block}.room-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.room-controls button{border:0;border-radius:11px;padding:11px 16px;font-weight:750}.room-controls .join{background:#44b984;color:white}.room-controls .end{background:#d75b65;color:white}.room-controls .disabled{background:#55516f;color:white}.room-link{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fafaff;margin:12px 0}.room-link code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:.69rem;color:#6158a6}.transcript-box{min-height:190px;max-height:350px;overflow:auto;padding:14px;background:#fafaff;border-radius:10px;border:1px solid var(--line);font-size:.8rem;white-space:pre-wrap}.room-state{font-size:.73rem!important;color:#aaa5c9!important}.jitsi-host{display:none;width:100%;height:420px;overflow:hidden;border-radius:12px;background:#12121a;margin:15px 0}.jitsi-host.visible{display:block}.jitsi-host iframe{width:100%;height:100%;border:0}.attendee-field{max-width:250px;margin:8px auto}.attendee-field input{width:100%;padding:8px;border:1px solid #ffffff44;border-radius:8px;background:#ffffff14;color:#fff}.attendee-field input::placeholder{color:#cbc8db}@media(max-width:700px){.room-grid{grid-template-columns:1fr}.jitsi-host{height:340px}}
+</style>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172039;--muted:#7f8aa2;--line:#e7eaf2;--purple:#6158e8;--purple-soft:#f0efff;--green:#24966c;--green-soft:#e9f7f0;--shadow:0 12px 35px #19233d0b}
+body{font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 82% 0%,#ecebff 0,transparent 31%),var(--bg);color:var(--ink)}
+h1,h2,.brand{font-family:"Space Grotesk","DM Sans",sans-serif}
+.sidebar{background:#ffffffeb;backdrop-filter:blur(18px);border-color:#e8eaf2}
+.logo{background:linear-gradient(145deg,#38d9c2,#695af0 58%,#a05cf7);box-shadow:0 8px 20px #6555eb42}
+.nav button{transition:background .22s ease,color .22s ease,transform .22s ease}
+.nav button:hover{transform:translateX(3px)}
+.nav button.active{background:linear-gradient(100deg,#eeeaff,#f4f2ff);color:#5d50de}
+.primary{background:linear-gradient(120deg,#6758ed,#8b5cf6);box-shadow:0 8px 18px #6656e832;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.primary:hover{background:linear-gradient(120deg,#5949da,#7b4ee8);transform:translateY(-2px);box-shadow:0 12px 24px #6656e84a}
+.secondary,.panel,.stat,.modal{box-shadow:0 12px 34px #20294b0a}
+.panel,.stat{border-color:#e8eaf2;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.stat:hover{transform:translateY(-4px);border-color:#d9d5ff;box-shadow:0 17px 38px #20294b12}
+.welcome{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);align-items:center;gap:12px;min-height:290px;padding:31px 38px;border:1px solid #ffffff24;background:radial-gradient(circle at 74% 40%,#4a4b91 0,transparent 31%),linear-gradient(112deg,#151b35 0%,#24244c 52%,#30315f 100%);box-shadow:0 24px 60px #25204b23}
+.welcome:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#ffffff07 62%,transparent 80%);pointer-events:none}
+.welcome:after{width:410px;height:410px;right:-110px;top:-210px;border-color:#a6a0ff35;box-shadow:0 0 0 26px #ffffff08,0 0 0 53px #ffffff06,0 0 0 82px #ffffff04}
+.welcome-content{z-index:2}
+.welcome .eyebrow{color:#8ef1dc;letter-spacing:.16em}
+.welcome h1{max-width:530px;font-size:clamp(1.85rem,3vw,2.4rem);line-height:1.04;letter-spacing:-.065em;color:#fff}
+.welcome p{max-width:440px;color:#c5c9e2;font-size:.95rem}
+.welcome .primary{position:relative;left:auto;right:auto;bottom:auto;z-index:2;justify-self:start;margin-top:8px;background:linear-gradient(120deg,#31cbb5,#42bcae);color:#102a38;box-shadow:0 10px 24px #21c9b43a}
+.welcome .primary:hover{background:linear-gradient(120deg,#55dbc8,#5dcabb)}
+.hero-visual{position:relative;z-index:1;display:grid;place-items:center;min-height:235px;perspective:900px}
+.orb-scene{position:relative;width:min(100%,300px);height:245px;transform-style:preserve-3d;animation:scene-float 6.5s ease-in-out infinite}
+.ai-orb{position:absolute;top:50%;left:50%;width:150px;height:150px;border-radius:50%;transform:translate3d(-50%,-50%,46px) rotateX(11deg) rotateY(-18deg);background:radial-gradient(circle at 32% 26%,#fff 0 2%,#c9fff5 3%,#76e8db 13%,#25b7bd 36%,#3864bc 65%,#30296d 100%);box-shadow:inset -18px -20px 35px #171b5c9c,inset 11px 8px 24px #ffffffa3,0 25px 55px #080f2b8a,0 0 56px #6de8df6e;animation:orb-turn 18s linear infinite}
+.ai-orb:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid #dcfff796;background:repeating-linear-gradient(125deg,transparent 0 12px,#ffffff20 13px 14px,transparent 15px 25px);transform:rotateY(38deg) rotateX(14deg);mask-image:radial-gradient(circle,transparent 20%,#000 22% 78%,transparent 80%)}
+.ai-orb:after{content:"";position:absolute;top:16%;left:20%;width:35%;height:19%;border-radius:50%;background:#fff9;filter:blur(11px);transform:rotate(-30deg)}
+.orb-orbit{position:absolute;top:50%;left:50%;width:225px;height:225px;border:1px solid #b7c8ff6b;border-radius:50%;transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-24deg);box-shadow:0 0 18px #9ca8ff20}
+.orb-orbit.inner{width:184px;height:184px;border-color:#74ebdc81;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(34deg)}
+.orb-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#a5fff0;box-shadow:0 0 18px #6bffdf;transform:translateZ(83px);top:29%;right:27%}
+.orb-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #ffffff2c;border-radius:13px;background:#ffffff17;backdrop-filter:blur(15px);box-shadow:0 13px 30px #080d2352;color:#fff;font-size:.69rem;transform:translateZ(120px);animation:chip-float 5s ease-in-out infinite}
+.orb-chip strong{display:block;font-size:.75rem}
+.orb-chip small{display:block;color:#c6d4ec;font-size:.61rem}
+.orb-chip .chip-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#8bf1dc22;color:#91f5df;font-size:.87rem}
+.chip-meeting{top:10%;left:-1%}
+.chip-actions{right:-2%;bottom:9%;animation-delay:-2.2s}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#69f1be;box-shadow:0 0 10px #69f1be;display:inline-block;margin-right:5px}
+.heading h1{font-family:"Space Grotesk",sans-serif;letter-spacing:-.055em}
+.meeting-row,.task-row,.integration{transition:background .18s ease,transform .18s ease}
+.meeting-row:hover{background:#fafaff;transform:translateX(2px)}
+.view.active{animation:view-in .38s cubic-bezier(.2,.7,.25,1) both}
+.toast{backdrop-filter:blur(12px)}
+@keyframes scene-float{0%,100%{transform:translateY(0) rotateY(-2deg)}50%{transform:translateY(-9px) rotateY(3deg)}}
+@keyframes orb-turn{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(15deg)}100%{filter:hue-rotate(0)}}
+@keyframes chip-float{0%,100%{transform:translateY(0) translateZ(120px)}50%{transform:translateY(-7px) translateZ(120px)}}
+@keyframes view-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.welcome{grid-template-columns:minmax(0,1fr) minmax(190px,.75fr);padding:27px}.hero-visual{min-height:205px}.orb-scene{transform:scale(.88);transform-origin:center}.chip-meeting{left:-6%}.chip-actions{right:-7%}}
+@media(max-width:700px){.welcome{grid-template-columns:1fr;padding:24px 20px 20px;gap:0}.welcome-content{grid-row:1}.welcome h1{font-size:2rem}.welcome p{font-size:.86rem}.hero-visual{min-height:205px;grid-row:2}.orb-scene{transform:scale(.83);transform-origin:center}.chip-meeting{left:4%;top:8%}.chip-actions{right:14%;bottom:7%}.welcome .primary{grid-row:3;margin-top:0}.welcome:after{right:-230px;top:-140px}.main{padding-top:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -28,12 +83,12 @@
     <button type="button" data-view="analytics"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m8 10V5m8 14v-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M2.5 20.5h19" stroke="currentColor" stroke-width="1.7"/></svg>Insights</button>
     <button type="button" data-view="settings"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.8 1.8 0 1 1-2.5 2.5 1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9A1.8 1.8 0 1 1 4.8 15a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3A1.8 1.8 0 1 1 7.3 2.9a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0V2a1.8 1.8 0 0 0 3 .9 1.8 1.8 0 1 1 2.5 2.5 1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z" stroke="currentColor" stroke-width="1.3"/></svg>Settings</button>
   </nav>
-  <div class="bottom"><div class="workspace"><b><span class="dot"></span>Product &amp; Engineering</b><small>Free demo workspace</small></div><div class="profile"><span class="avatar">AM</span><span><b>Alex Morgan</b><small>Workspace member</small></span></div></div>
+  <div class="bottom"><div class="workspace"><b><span class="dot"></span>Product &amp; Engineering</b><small>Rishi’s workspace</small></div><div class="profile"><span class="avatar">R</span><span><b>Rishi</b><small>Workspace owner</small></span></div></div>
 </aside>
 <main class="main">
   <header class="topbar"><div class="crumb"><span class="mobile-brand"><span class="logo">M</span>MeetFlow</span><span class="desktop-crumb"><b>Workspace</b> / <span id="crumbLabel">Overview</span></span></div><div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="primary" type="button" data-new-meeting>＋ New meeting</button></div></header>
   <section class="view active" id="view-overview">
-    <div class="welcome"><div class="welcome-content"><span class="eyebrow">Your team, in sync</span><h1>Good morning, Alex <span aria-hidden="true">✦</span></h1><p>Turn the conversations that matter into clear next steps. Here’s what’s happening across your workspace.</p></div><button class="primary" type="button" data-new-meeting>＋ Add a meeting</button></div>
+    <div class="welcome"><div class="welcome-content"><span class="eyebrow">Your team, in sync</span><h1>Welcome back, Rishi</h1><p>Turn every conversation into clear decisions and next steps. Your team’s momentum starts here.</p></div><div class="hero-visual" aria-hidden="true"><div class="orb-scene"><div class="orb-orbit"></div><div class="orb-orbit inner"></div><div class="ai-orb"></div><span class="orb-spark"></span><div class="orb-chip chip-meeting"><span class="chip-icon">◉</span><span><strong><i class="live-dot"></i>Live sync</strong><small>Everyone in the loop</small></span></div><div class="orb-chip chip-actions"><span class="chip-icon">✦</span><span><strong>Ideas → action</strong><small>Decisions, captured</small></span></div></div></div><button class="primary" type="button" data-new-meeting>＋ Add a meeting</button></div>
     <div class="stats" id="overviewStats"></div>
     <div class="dashboard-grid"><section class="panel"><div class="panel-head"><h2>Recent meetings</h2><button class="text-btn" type="button" data-go="meetings">View all meetings →</button></div><div class="meeting-list" id="recentMeetings"></div></section><section class="panel"><div class="panel-head"><h2>Coming up next</h2><button class="text-btn" type="button" data-go="tasks">View tasks →</button></div><div class="task-list" id="upcomingTasks"></div></section></div>
   </section>
@@ -44,7 +99,7 @@
   <section class="view" id="view-room">
     <div class="heading"><div><h1 id="roomTitle">Meeting room</h1><p id="roomMeta">Start the meeting to capture a transcript.</p></div><button class="secondary" type="button" data-go="meetings">← Meetings</button></div>
     <div class="room-link"><code id="roomLinkText"></code><button class="secondary" type="button" id="copyRoomLink">Copy link</button></div>
-    <div class="room-grid"><section class="panel room-stage"><div><h2 id="roomProviderTitle">Meeting room</h2><p class="room-state" id="roomStatus">Not started</p></div><div class="room-person"><div class="avatar">MF</div><b>Join your meeting</b><label class="attendee-field"><input id="attendeeName" placeholder="Your name" value="Alex Morgan" maxlength="80"></label><span class="room-state" id="roomProviderNote">Friends can join from the shared MeetFlow link.</span></div><div id="jitsiHost" class="jitsi-host"></div><div class="room-controls"><button class="join" id="joinMeeting" type="button">Join meeting</button><button class="end" id="endMeeting" type="button" hidden>End meeting &amp; analyze</button><button class="secondary" id="retryImport" type="button" hidden>Retry transcript import</button></div></section>
+    <div class="room-grid"><section class="panel room-stage"><div><h2 id="roomProviderTitle">Meeting room</h2><p class="room-state" id="roomStatus">Not started</p></div><div class="room-person"><div class="avatar">MF</div><b>Join your meeting</b><label class="attendee-field"><input id="attendeeName" placeholder="Your name" value="Rishi" maxlength="80"></label><span class="room-state" id="roomProviderNote">Friends can join from the shared MeetFlow link.</span></div><div id="jitsiHost" class="jitsi-host"></div><div class="room-controls"><button class="join" id="joinMeeting" type="button">Join meeting</button><button class="end" id="endMeeting" type="button" hidden>End meeting &amp; analyze</button><button class="secondary" id="retryImport" type="button" hidden>Retry transcript import</button></div></section>
     <section class="panel settings-card"><h2>Meeting transcript</h2><p id="transcriptHelp">Each attendee in this MeetFlow session contributes captions.</p><div class="transcript-box" id="liveTranscript">Transcript appears here as attendees speak.</div><p class="note">Jitsi captions use each attendee’s browser speech recognition and may be processed by that browser’s speech service. Google Meet/Zoom transcripts come from the provider. Inform attendees and obtain any required recording/transcription consent.</p></section></div>
   </section>
 </main>
@@ -60,9 +115,9 @@
   const offset=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dateInput(d)};
   const fromDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
   const seed=()=>({meetings:[
-    {id:'m-1',title:'Product sprint planning',date:offset(-1),participants:'Alex, Rahul, Priya',summary:'The team aligned on the first release scope and split the next sprint’s work across design and API review.',status:'Analyzed'},
-    {id:'m-2',title:'Weekly team sync',date:offset(-3),participants:'Alex, Sam, Priya',summary:'The team reviewed customer feedback and agreed on staging preparation before the next release checkpoint.',status:'Analyzed'},
-    {id:'m-3',title:'Launch readiness check-in',date:offset(-5),participants:'Alex, Rahul',summary:'Launch readiness is progressing, with checklist updates and support coverage still to confirm.',status:'Analyzed'}
+    {id:'m-1',title:'Product sprint planning',date:offset(-1),participants:'Rishi, Rahul, Priya',summary:'The team aligned on the first release scope and split the next sprint’s work across design and API review.',status:'Analyzed'},
+    {id:'m-2',title:'Weekly team sync',date:offset(-3),participants:'Rishi, Sam, Priya',summary:'The team reviewed customer feedback and agreed on staging preparation before the next release checkpoint.',status:'Analyzed'},
+    {id:'m-3',title:'Launch readiness check-in',date:offset(-5),participants:'Rishi, Rahul',summary:'Launch readiness is progressing, with checklist updates and support coverage still to confirm.',status:'Analyzed'}
   ],tasks:[
     {id:'t-1',meetingId:'m-1',title:'Complete the login page',owner:'Rahul',due:offset(2),status:'In progress',source:'Rahul will complete the login page by Friday.'},
     {id:'t-2',meetingId:'m-1',title:'Review the API integration',owner:'Priya',due:offset(1),status:'To do',source:'Priya will review the API integration tomorrow.'},

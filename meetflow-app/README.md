@@ -38,14 +38,11 @@ Check `GET /api/health` to see which providers have their required environment v
 
 ## Deploy to Render
 
-Create a Web Service for this repository and configure:
+Render is the recommended host because the live room caption relay uses WebSockets. Vercel's standard serverless functions do not support this persistent WebSocket workflow.
 
-- **Root Directory:** `meetflow-app`
-- **Build Command:** `npm install`
-- **Start Command:** `npm start`
-- **Environment:** Node
+Use the repository's `render.yaml` Blueprint: in Render, choose **New → Blueprint**, connect this GitHub repository, and apply the `meetflow` service. The Blueprint sets the root directory, Node start command, health check, and prompts for optional Google/Zoom credentials.
 
-Add the Google/Zoom variables in the Render service's environment settings as needed. Share the deployed HTTPS room URL, not a localhost URL. Keep the service to one instance: current meeting sessions and live captions are held in server memory and are lost on restart or deploy. Horizontal scaling requires shared persistence and pub/sub, which this demo does not include.
+After deployment, share the service's HTTPS URL, not a localhost URL. Keep the service to one instance: current meeting sessions and live captions are held in server memory and are lost on restart or deploy. Horizontal scaling requires shared persistence and pub/sub, which this demo does not include.
 
 ## Captions, privacy, and limitations
 
