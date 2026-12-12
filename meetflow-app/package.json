@@ -2,7 +2,7 @@
   "name": "meetflow-app",
   "version": "1.0.0",
   "private": true,
-  "description": "MeetFlow meeting-to-action demo with live provider integrations",
+  "description": "MeetFlow meeting-to-action app with Jitsi calls and shared captions",
   "scripts": {
     "start": "node server.js"
   },
