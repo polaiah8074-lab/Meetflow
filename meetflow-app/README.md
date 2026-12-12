@@ -15,7 +15,7 @@ Open `http://localhost:4174`. Do not use a static-only server: the app needs `se
 
 ## Create and share a meeting
 
-1. Select **New meeting**, enter the title and date, and choose a provider.
+1. Select **New meeting**, enter the title, date, optional start time, duration, attendee names, and description, then choose a provider.
 2. Share the generated MeetFlow room link with attendees.
 3. Join the call. For Google Meet or Zoom, MeetFlow opens the provider's meeting in a separate tab.
 4. End the Jitsi call in MeetFlow, or leave the Google Meet/Zoom call in its tab and then choose **Finish & import transcript**.

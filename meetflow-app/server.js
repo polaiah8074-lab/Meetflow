@@ -197,9 +197,22 @@ app.get('/api/health', (req, res) => {
 
 app.post('/api/meetings', async (req, res, next) => {
   try {
-    const { title, date, participants = '', provider = 'jitsi' } = req.body || {};
+    const {
+      title,
+      date,
+      startTime = '',
+      duration = '30',
+      description = '',
+      participants = '',
+      provider = 'jitsi'
+    } = req.body || {};
     if (typeof title !== 'string' || !title.trim() || title.trim().length > 120 || typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       throw new IntegrationError('Provide a meeting title (up to 120 characters) and a valid meeting date.', 400);
+    }
+    if (typeof startTime !== 'string' || (startTime && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(startTime)) ||
+        typeof duration !== 'string' || !['15', '30', '45', '60', '90'].includes(duration) ||
+        typeof description !== 'string' || description.length > 500) {
+      throw new IntegrationError('Provide a valid start time, meeting duration, and description (up to 500 characters).', 400);
     }
     if (!['jitsi', 'google', 'zoom'].includes(provider)) {
       throw new IntegrationError('Choose Jitsi, Google Meet, or Zoom.', 400);
@@ -220,6 +233,9 @@ app.post('/api/meetings', async (req, res, next) => {
       roomName,
       title: title.trim(),
       date,
+      startTime,
+      duration,
+      description: description.trim(),
       participants: typeof participants === 'string' ? participants.slice(0, 500) : '',
       provider,
       callUrl: providerDetails.callUrl,
