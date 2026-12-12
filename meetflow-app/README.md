@@ -22,6 +22,8 @@ Open `http://localhost:4174`. Do not use a static-only server: the app needs `se
 5. If a Google Meet/Zoom transcript is still processing, use **Retry transcript import** later.
 6. Review the summary and suggested action items, edit owners/deadlines, and confirm the tasks to add them to the local workspace.
 
+On first use, MeetFlow asks for a local profile name and uses it for the greeting, profile avatar, and attendee name. You can change it with the profile button. This is browser-local personalization, not account authentication; names are not synced across browsers and meetings are not protected by a user login.
+
 ## Provider setup
 
 Jitsi is available without API credentials. Google Meet and Zoom require server-side credentials configured as environment variables. Copy `.env.example` to `.env` for local development and fill in the values there; never put secrets in frontend code or commit `.env`.
